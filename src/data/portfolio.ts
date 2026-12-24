@@ -13,7 +13,7 @@ export const profile = {
   whatsapp: "923346307881",
   /** Already typed in the chat when a visitor opens WhatsApp. */
   whatsappMessage:
-    "Hi Jamshaid, I saw your portfolio and would like to talk to you about an opportunity.",
+    "Hi Jamshaid, I saw your portfolio and would like to talk to you about a job opportunity.",
   github: "https://github.com/Jamshaid-Wali123",
   linkedin: "https://linkedin.com/in/muhammad-jamshaid-wali-944b572a2",
   cv: "/Muhammad_Jamshaid_Wali_CV.pdf",

@@ -22,7 +22,7 @@ export default function ContactForm({ email }: { email: string }) {
         </label>
         <label className="font-medium">
           Subject
-          <input name="subject" required placeholder="Internship opening" className={field} />
+          <input name="subject" required placeholder="Job opening" className={field} />
         </label>
       </div>
       <label className="mt-5 block font-medium">

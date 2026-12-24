@@ -143,7 +143,7 @@ export default function Home() {
             <div className="relative z-10">
               <p className="flex w-fit items-center gap-2.5 rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium">
                 <span aria-hidden className="size-2.5 rounded-full bg-mint" />
-                Available for internships
+                Available for on-site &amp; remote jobs
               </p>
               <h1 className="mt-7 text-[clamp(2.25rem,11.5vw,2.8rem)] font-bold leading-[1.08] tracking-tight sm:text-6xl md:text-[2.75rem] lg:text-6xl 2xl:text-7xl">
                 Hi, I&apos;m Muhammad <span className="text-gradient">Jamshaid Wali</span>
@@ -204,7 +204,7 @@ export default function Home() {
                   I also work with React, Next.js, TypeScript, Node.js and Express.js.
                 </p>
                 <p>
-                  I&apos;m looking for a remote, hybrid or on-site internship where I can contribute to
+                  I&apos;m looking for an on-site or remote software development job where I can contribute to
                   real projects and grow as a full-stack developer.
                 </p>
               </div>
@@ -373,7 +373,7 @@ export default function Home() {
                 Let&apos;s build something <span className="text-gradient">useful together</span>
               </h2>
               <p className={lead}>
-                Have an internship opening or a project in mind? Send me a message.
+                Have a job opening or a project in mind? Send me a message.
               </p>
               <ul className="mt-9 space-y-5">
                 {contacts.map((c) => (
