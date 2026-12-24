@@ -16,13 +16,13 @@ export default function HeroVisual() {
     <div className="relative mx-auto w-full max-w-md">
       <div aria-hidden className="beam absolute hidden lg:block -top-44 left-1/2 h-[42rem] w-[34rem] -translate-x-1/2" />
       {photo ? (
-        <div className="photo-fade relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem]">
+        <div className="photo-fade relative mx-auto aspect-[4/5] w-full max-w-sm 2xl:max-w-md overflow-hidden rounded-[2rem]">
           <Image
             src={`/${photo}`}
             alt={`Portrait of ${profile.name}`}
             fill
             preload
-            sizes="(min-width: 1024px) 384px, 90vw"
+            sizes="(min-width: 1536px) 448px, (min-width: 640px) 384px, 90vw"
             className="object-cover object-top"
           />
         </div>

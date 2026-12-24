@@ -35,7 +35,7 @@ export default function Header() {
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
     >
       <div aria-hidden className="progress absolute inset-x-0 top-0 h-0.5 bg-gradient-accent" />
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8 2xl:max-w-7xl">
         <a href="#top" className="flex items-center gap-3 text-lg font-bold tracking-tight">
           <span
             aria-hidden
@@ -84,7 +84,7 @@ export default function Header() {
         id="mobile-menu"
         aria-label="Mobile"
         hidden={!open}
-        className="border-t border-line bg-night px-5 pb-6 sm:px-8 lg:hidden"
+        className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-line bg-night px-5 pb-6 sm:px-8 lg:hidden"
       >
         {links.map((l) => (
           <a

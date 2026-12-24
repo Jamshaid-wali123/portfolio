@@ -38,9 +38,9 @@ import Reveal from "@/components/Reveal";
 import TypedRole from "@/components/TypedRole";
 import { education, profile, projects, stats } from "@/data/portfolio";
 
-const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
-const section = `${wrap} py-20 sm:py-28`;
-const heading = "text-4xl font-bold tracking-tight text-balance sm:text-5xl";
+const wrap = "mx-auto max-w-6xl px-5 sm:px-8 2xl:max-w-7xl";
+const section = `${wrap} py-16 sm:py-20 lg:py-28`;
+const heading = "text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl";
 const lead = "mt-5 max-w-2xl text-lg leading-relaxed text-haze";
 
 const tools: { name: string; note: string; icon: IconType; color: string }[] = [
@@ -138,14 +138,14 @@ export default function Home() {
       <main>
         <section id="top" className="hero-light overflow-hidden pt-18">
           <div
-            className={`${wrap} grid items-center gap-16 py-16 sm:py-20 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.2fr_1fr] lg:gap-12`}
+            className={`${wrap} grid items-center gap-12 py-12 sm:py-16 md:grid-cols-[1.15fr_1fr] md:gap-8 lg:min-h-[min(calc(100svh-4.5rem),46rem)] lg:grid-cols-[1.2fr_1fr] lg:gap-12 2xl:min-h-[min(calc(100svh-4.5rem),52rem)]`}
           >
             <div className="relative z-10">
               <p className="flex w-fit items-center gap-2.5 rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium">
                 <span aria-hidden className="size-2.5 rounded-full bg-mint" />
                 Available for internships
               </p>
-              <h1 className="mt-7 text-[2.7rem] font-bold leading-[1.08] tracking-tight sm:text-6xl">
+              <h1 className="mt-7 text-[clamp(2.25rem,11.5vw,2.8rem)] font-bold leading-[1.08] tracking-tight sm:text-6xl md:text-[2.75rem] lg:text-6xl 2xl:text-7xl">
                 Hi, I&apos;m Muhammad <span className="text-gradient">Jamshaid Wali</span>
               </h1>
               <div className="mt-5">
@@ -155,7 +155,7 @@ export default function Home() {
                 I build full-stack web applications, from responsive interfaces to the logic
                 and databases behind them.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                 <a
                   href="#projects"
                   className="flex items-center gap-2 rounded-full bg-gradient-accent px-7 py-3.5 font-semibold text-night transition-[filter] hover:brightness-110"
@@ -181,19 +181,19 @@ export default function Home() {
         </div>
 
         <section id="about" className={section}>
-          <Reveal className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+          <Reveal className="grid items-center gap-10 md:grid-cols-[1fr_1.35fr] lg:grid-cols-[1fr_1.25fr] lg:gap-16">
             <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-[2rem] border border-line">
               <Image
                 src="/about.jpg"
                 alt={`${profile.name} smiling in a navy suit`}
                 fill
-                sizes="(min-width: 1024px) 448px, 90vw"
+                sizes="(min-width: 768px) 448px, 90vw"
                 className="object-cover object-[42%_50%]"
               />
             </div>
             <div>
               <h2 className={heading}>Software built from the screen to the database</h2>
-              <div className="mt-7 space-y-5 text-lg leading-relaxed text-haze">
+              <div className="mt-6 space-y-4 leading-relaxed text-haze sm:text-lg md:text-base lg:space-y-5 lg:text-lg">
                 <p>
                   I&apos;m a Software Engineering graduate from NUML Islamabad. I&apos;ve built two
                   full-stack systems with C#, ASP.NET Core and MySQL: one that runs a school&apos;s
@@ -210,12 +210,12 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
-          <Reveal className="mt-14">
+          <Reveal className="mt-10 lg:mt-14">
             <dl className="grid gap-x-8 border-t border-line sm:grid-cols-3">
               {stats.map((s) => (
-                <div key={s.label} className="flex items-center gap-5 border-b border-line py-6 sm:border-0">
+                <div key={s.label} className="flex items-center gap-5 border-b border-line py-5 sm:border-0 sm:py-6">
                   <dt className="order-last text-lg leading-snug">{s.label}</dt>
-                  <dd className="text-gradient text-5xl font-bold tracking-tight">{s.value}</dd>
+                  <dd className="text-gradient w-16 shrink-0 text-4xl font-bold tracking-tight sm:w-auto lg:text-5xl">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -230,22 +230,22 @@ export default function Home() {
                 A focused web toolkit, backed by solid computer science fundamentals.
               </p>
             </Reveal>
-            <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+            <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
               {tools.map((t, i) => (
                 <li key={t.name}>
                   <Reveal delay={(i % 4) * 60} className="h-full">
                     <GlowCard className="overflow-hidden">
                       <div
-                        className="grid h-28 place-items-center border-b border-line"
+                        className="grid h-20 place-items-center sm:h-28 border-b border-line"
                         style={{
                           background: `radial-gradient(ellipse at 50% 60%, ${t.color}30, transparent 68%)`,
                         }}
                       >
-                        <t.icon aria-hidden className="text-5xl" style={{ color: t.color }} />
+                        <t.icon aria-hidden className="text-4xl sm:text-5xl" style={{ color: t.color }} />
                       </div>
                       <div className="p-4 sm:p-5">
                         <h3 className="text-lg font-semibold">{t.name}</h3>
-                        <p className="mt-0.5 text-haze">{t.note}</p>
+                        <p className="mt-0.5 text-sm text-haze sm:text-base">{t.note}</p>
                       </div>
                     </GlowCard>
                   </Reveal>
@@ -272,12 +272,12 @@ export default function Home() {
             <h2 className={heading}>Projects I&apos;ve built</h2>
             <p className={lead}>Two full-stack systems built with ASP.NET Core and MySQL.</p>
           </Reveal>
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {projects.map((p, i) => (
               <Reveal key={p.title} delay={i * 100} className="h-full">
                 <GlowCard className="flex flex-col">
                   <ProjectPreview project={p} />
-                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                  <div className="flex flex-1 flex-col p-5 sm:p-8">
                     <p className="font-medium text-mint">{p.kind}</p>
                     <h3 className="mt-1 text-2xl font-bold tracking-tight">{p.title}</h3>
                     <p className="mt-3 leading-relaxed text-haze">{p.summary}</p>
@@ -294,15 +294,15 @@ export default function Home() {
                         <li key={s} className="rounded-lg border border-line bg-night px-3 py-1.5">{s}</li>
                       ))}
                     </ul>
-                    <div className="mt-auto flex flex-wrap gap-6 border-t border-line pt-5 font-semibold">
+                    <div className="mt-auto flex flex-wrap gap-6 border-t border-line pt-3 font-semibold">
                       <a
                         href={p.repo ?? profile.github}
-                        className="flex items-center gap-2 transition-colors hover:text-mint"
+                        className="flex min-h-11 items-center gap-2 transition-colors hover:text-mint"
                       >
                         <FaGithub aria-hidden /> {p.repo ? "View code" : "GitHub profile"}
                       </a>
                       {p.demo && (
-                        <a href={p.demo} className="flex items-center gap-1.5 text-mint hover:underline">
+                        <a href={p.demo} className="flex min-h-11 items-center gap-1.5 text-mint hover:underline">
                           Live demo <LuArrowUpRight aria-hidden />
                         </a>
                       )}
@@ -356,7 +356,7 @@ export default function Home() {
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
               <Reveal key={s.title} delay={(i % 3) * 70} className={s.wide ? "md:col-span-2" : ""}>
-                <GlowCard className="p-7">
+                <GlowCard className="p-6 sm:p-7">
                   <s.icon aria-hidden className="text-3xl text-mint" />
                   <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
                   <p className="mt-2 max-w-md leading-relaxed text-haze">{s.text}</p>
@@ -367,7 +367,7 @@ export default function Home() {
         </section>
 
         <section id="contact" className="hero-light border-t border-line">
-          <div className={`${section} grid gap-14 lg:grid-cols-2`}>
+          <div className={`${section} grid grid-cols-1 gap-12 lg:grid-cols-2`}>
             <Reveal>
               <h2 className={heading}>
                 Let&apos;s build something <span className="text-gradient">useful together</span>
@@ -377,14 +377,14 @@ export default function Home() {
               </p>
               <ul className="mt-9 space-y-5">
                 {contacts.map((c) => (
-                  <li key={c.label} className="flex items-center gap-4">
+                  <li key={c.label} className="flex min-h-12 items-center gap-3 sm:gap-4">
                     <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-line bg-panel text-xl text-mint">
                       <c.icon aria-hidden />
                     </span>
                     <div className="min-w-0">
                       <p className="text-sm text-haze">{c.label}</p>
                       {c.href ? (
-                        <a href={c.href} className="font-medium [overflow-wrap:anywhere] hover:text-mint">
+                        <a href={c.href} className="-mb-2 block pb-2 text-[0.8rem] font-medium min-[360px]:text-base [overflow-wrap:anywhere] hover:text-mint">
                           {c.value}
                         </a>
                       ) : (
@@ -406,7 +406,7 @@ export default function Home() {
       <footer className="border-t border-line">
         <div className={`${wrap} flex flex-wrap justify-between gap-4 pt-8 pb-28 text-haze`}>
           <p>{profile.name}</p>
-          <a href="#top" className="hover:text-frost">Back to top</a>
+          <a href="#top" className="-my-2.5 py-2.5 hover:text-frost">Back to top</a>
         </div>
       </footer>
 
@@ -415,7 +415,7 @@ export default function Home() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp (opens in a new tab)"
-        className="fixed right-5 bottom-5 z-20 grid size-15 place-items-center rounded-full bg-[#25d366] text-4xl text-white shadow-lg shadow-black/50 transition-transform hover:scale-108 motion-reduce:transition-none sm:right-7 sm:bottom-7"
+        className="fixed right-4 bottom-4 z-20 grid size-14 place-items-center rounded-full bg-[#25d366] text-3xl text-white shadow-lg shadow-black/50 transition-transform hover:scale-108 motion-reduce:transition-none sm:right-7 sm:bottom-7 sm:size-15 sm:text-4xl"
       >
         <FaWhatsapp aria-hidden />
       </a>
