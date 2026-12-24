@@ -4,7 +4,7 @@
 export const profile = {
   name: "Muhammad Jamshaid Wali",
   shortName: "Jamshaid Wali",
-  roles: ["Full Stack Developer", "Software Engineer", "React & Next.js Developer"],
+  roles: ["Full Stack Developer", "Software Engineer", "ASP.NET Core Developer"],
   location: "Islamabad, Pakistan",
   email: "muhammadjamshaid918@gmail.com",
   phone: "0334-6307881",
@@ -21,7 +21,7 @@ export const profile = {
 
 export const stats = [
   { value: "2", label: "Full-stack projects" },
-  { value: "10", label: "Core technologies" },
+  { value: "12", label: "Core technologies" },
   { value: "BS", label: "Software Engineering" },
 ];
 
@@ -46,27 +46,29 @@ export const projects: Project[] = [
     title: "School Management System",
     kind: "Management system",
     summary:
-      "A full-stack web application where administrators and staff manage student records, attendance and academic information.",
+      "A web application where schools manage their students, classes, sections and daily attendance, with a separate role for each kind of staff member.",
     points: [
-      "RESTful APIs built with Express.js on a MySQL database",
-      "Create, read, update and delete operations for school data",
-      "Responsive interface for administrators and staff",
+      "Student, class and section records with attendance marking and history",
+      "Secure login and role-based access with ASP.NET Core Identity",
+      "MySQL database managed through Entity Framework Core migrations",
     ],
-    stack: ["HTML", "CSS", "JavaScript", "Node.js", "Express.js", "MySQL"],
+    stack: ["C#", "ASP.NET Core MVC", "Entity Framework Core", "MySQL"],
     preview: "school",
+    repo: "https://github.com/Jamshaid-wali123/SchoolManagementSystem",
   },
   {
-    title: "Household Management System",
+    title: "Household Budget Management",
     kind: "Expense tracker",
     summary:
-      "A personal finance application for recording daily income and expenses, and seeing where the money goes each month.",
+      "A budgeting application for recording household expenses by category, setting budgets and reviewing each month's spending.",
     points: [
-      "Category-based expenses with monthly summaries and reports",
-      "Secure user authentication",
-      "Clean, responsive interface with real-time data updates",
+      "Budgets, categorised expenses, expense history and monthly reports",
+      "Secure login with ASP.NET Core Identity and user roles",
+      "Admin area for users, categories, activity logs and settings",
     ],
-    stack: ["React.js", "Next.js", "Node.js", "Express.js", "MySQL"],
+    stack: ["C#", "ASP.NET Core MVC", "Entity Framework Core", "MySQL"],
     preview: "expenses",
+    repo: "https://github.com/Jamshaid-wali123/HouseholdBudgetManagement",
   },
 ];
 

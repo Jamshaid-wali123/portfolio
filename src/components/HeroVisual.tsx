@@ -35,9 +35,8 @@ export default function HeroVisual() {
               {"\n  "}<span className={key}>name</span>: <span className={str}>&quot;{profile.shortName}&quot;</span>,
               {"\n  "}<span className={key}>base</span>: <span className={str}>&quot;Islamabad&quot;</span>,
               {"\n  "}<span className={key}>frontend</span>: [<span className={str}>&quot;React&quot;</span>, <span className={str}>&quot;Next.js&quot;</span>],
-              {"\n  "}<span className={key}>backend</span>: [<span className={str}>&quot;Node&quot;</span>, <span className={str}>&quot;Express&quot;</span>],
+              {"\n  "}<span className={key}>backend</span>: [<span className={str}>&quot;ASP.NET Core&quot;</span>, <span className={str}>&quot;Node&quot;</span>],
               {"\n  "}<span className={key}>database</span>: <span className={str}>&quot;MySQL&quot;</span>,
-              {"\n  "}<span className={key}>learning</span>: <span className={str}>&quot;ASP.NET&quot;</span>,
               {"\n  "}<span className={key}>openToWork</span>: <span className={str}>true</span>,
               {"\n"}{"}"};
             </code>

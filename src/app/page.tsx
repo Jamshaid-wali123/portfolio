@@ -28,6 +28,7 @@ import {
   SiReact,
   SiTypescript,
 } from "react-icons/si";
+import { TbBrandCSharp } from "react-icons/tb";
 import ContactForm from "@/components/ContactForm";
 import GlowCard from "@/components/GlowCard";
 import Header from "@/components/Header";
@@ -43,6 +44,8 @@ const heading = "text-4xl font-bold tracking-tight text-balance sm:text-5xl";
 const lead = "mt-5 max-w-2xl text-lg leading-relaxed text-haze";
 
 const tools: { name: string; note: string; icon: IconType; color: string }[] = [
+  { name: "C#", note: "Object-oriented back ends", icon: TbBrandCSharp, color: "#c084fc" },
+  { name: "ASP.NET Core", note: "MVC, Identity, EF Core", icon: SiDotnet, color: "#a88bff" },
   { name: "HTML5", note: "Semantic page structure", icon: SiHtml5, color: "#ff6a3d" },
   { name: "CSS3", note: "Responsive layouts", icon: SiCss, color: "#a78bfa" },
   { name: "JavaScript", note: "Modern ES6+", icon: SiJavascript, color: "#f7df1e" },
@@ -53,7 +56,6 @@ const tools: { name: string; note: string; icon: IconType; color: string }[] = [
   { name: "Express.js", note: "RESTful APIs", icon: SiExpress, color: "#ffffff" },
   { name: "MySQL", note: "Relational databases", icon: SiMysql, color: "#5fb0d3" },
   { name: "Git & GitHub", note: "Version control", icon: SiGit, color: "#ff6b4a" },
-  { name: "ASP.NET", note: "Currently learning", icon: SiDotnet, color: "#a88bff" },
 ];
 
 const foundations = [
@@ -72,12 +74,12 @@ const services: { title: string; text: string; icon: IconType; wide?: boolean }[
   },
   {
     title: "Full-stack web apps",
-    text: "React or Next.js in front, Node.js and Express.js behind.",
+    text: "C# and ASP.NET Core MVC, with secure logins and user roles.",
     icon: LuLayers,
   },
   {
     title: "REST APIs",
-    text: "Clear endpoints with Express.js for your site or app to use.",
+    text: "Clear endpoints for your website or app to use.",
     icon: LuServer,
   },
   {
@@ -87,7 +89,7 @@ const services: { title: string; text: string; icon: IconType; wide?: boolean }[
   },
   {
     title: "Database design",
-    text: "MySQL tables structured around the data you actually keep.",
+    text: "MySQL and Entity Framework Core, structured around the data you actually keep.",
     icon: LuDatabase,
   },
 ];
@@ -150,8 +152,8 @@ export default function Home() {
                 <TypedRole roles={profile.roles} />
               </div>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-haze">
-                I build full-stack web applications, from responsive interfaces to the APIs and
-                databases behind them.
+                I build full-stack web applications, from responsive interfaces to the logic
+                and databases behind them.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <a
@@ -194,12 +196,12 @@ export default function Home() {
               <div className="mt-7 space-y-5 text-lg leading-relaxed text-haze">
                 <p>
                   I&apos;m a Software Engineering graduate from NUML Islamabad. I&apos;ve built two
-                  full-stack systems: one that runs a school&apos;s records and attendance, and one
-                  that keeps track of a household&apos;s money.
+                  full-stack systems with C#, ASP.NET Core and MySQL: one that runs a school&apos;s
+                  records and attendance, and one that keeps a household&apos;s budget.
                 </p>
                 <p>
-                  On the front end I work with React, Next.js and TypeScript. Behind it I use Node.js,
-                  Express.js and MySQL, and I&apos;m now expanding into ASP.NET.
+                  I use Entity Framework Core for data and ASP.NET Core Identity for logins and roles.
+                  I also work with React, Next.js, TypeScript, Node.js and Express.js.
                 </p>
                 <p>
                   I&apos;m looking for a remote, hybrid or on-site internship where I can contribute to
@@ -249,11 +251,11 @@ export default function Home() {
                   </Reveal>
                 </li>
               ))}
-              <li className="col-span-2 md:col-span-1">
-                <Reveal delay={180} className="h-full">
+              <li className="col-span-full">
+                <Reveal className="h-full">
                   <GlowCard className="p-5">
                     <h3 className="text-lg font-semibold">Foundations</h3>
-                    <ul className="mt-3 space-y-2 text-haze">
+                    <ul className="mt-3 flex flex-wrap gap-x-10 gap-y-2 text-haze">
                       {foundations.map((f) => (
                         <li key={f} className="leading-snug">{f}</li>
                       ))}
@@ -268,7 +270,7 @@ export default function Home() {
         <section id="projects" className={section}>
           <Reveal>
             <h2 className={heading}>Projects I&apos;ve built</h2>
-            <p className={lead}>Two full-stack systems, each with its own interface, API and database.</p>
+            <p className={lead}>Two full-stack systems built with ASP.NET Core and MySQL.</p>
           </Reveal>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {projects.map((p, i) => (

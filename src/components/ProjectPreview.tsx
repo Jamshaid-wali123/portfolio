@@ -14,7 +14,7 @@ function School() {
       <div className="hidden w-32 shrink-0 space-y-1 border-r border-line p-3 text-sm text-haze sm:block">
         <p className="rounded-md px-2.5 py-1.5">Students</p>
         <p className="rounded-md bg-mint/15 px-2.5 py-1.5 text-mint">Attendance</p>
-        <p className="rounded-md px-2.5 py-1.5">Academics</p>
+        <p className="rounded-md px-2.5 py-1.5">Classes</p>
       </div>
       <div className="flex-1 p-5">
         <p className="font-semibold">Attendance</p>
@@ -46,14 +46,14 @@ function Expenses() {
       <div className="flex items-center justify-between">
         <p className="font-semibold">Monthly summary</p>
         <p className="flex gap-4 text-xs text-haze">
-          <span><i className="mr-1.5 inline-block size-2.5 rounded-sm bg-sky" />Income</span>
+          <span><i className="mr-1.5 inline-block size-2.5 rounded-sm bg-sky" />Budget</span>
           <span><i className="mr-1.5 inline-block size-2.5 rounded-sm bg-mint" />Expenses</span>
         </p>
       </div>
       <div className="mt-5 flex flex-1 items-end justify-between gap-3 border-b border-line">
-        {[[78, 52], [78, 64], [84, 47], [84, 70], [90, 58], [90, 44]].map(([income, spent], i) => (
+        {[[78, 52], [78, 64], [84, 47], [84, 70], [90, 58], [90, 44]].map(([budget, spent], i) => (
           <div key={i} className="flex h-full flex-1 items-end justify-center gap-1">
-            <span className="w-3 rounded-t bg-sky sm:w-4" style={{ height: `${income}%` }} />
+            <span className="w-3 rounded-t bg-sky sm:w-4" style={{ height: `${budget}%` }} />
             <span className="w-3 rounded-t bg-mint sm:w-4" style={{ height: `${spent}%` }} />
           </div>
         ))}

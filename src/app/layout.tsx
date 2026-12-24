@@ -8,7 +8,7 @@ const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["lati
 
 const title = `${profile.name} | ${profile.roles[0]}`;
 const description =
-  "Portfolio of Muhammad Jamshaid Wali, a full stack developer in Islamabad working with React, Next.js, Node.js, Express.js and MySQL.";
+  "Portfolio of Muhammad Jamshaid Wali, a full stack developer in Islamabad working with C#, ASP.NET Core, MySQL, React and Next.js.";
 
 export const metadata: Metadata = {
   title,
