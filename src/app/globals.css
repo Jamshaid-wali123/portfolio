@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@theme {
+  --color-night: #060c12;
+  --color-panel: #0c151d;
+  --color-line: #1c2a35;
+  --color-frost: #eef5f7;
+  --color-haze: #9fb2bd;
+  --color-mint: #35e3a4;
+  --color-sky: #48b9ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-night);
+  color-scheme: dark;
+}
+
+body {
+  color: var(--color-frost);
+  overflow-x: clip;
+}
+
+::selection { background: var(--color-mint); color: var(--color-night); }
+
+:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 3px;
+}
+
+@utility text-gradient {
+  background: linear-gradient(95deg, var(--color-mint), var(--color-sky));
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-accent {
+  background: linear-gradient(95deg, var(--color-mint), var(--color-sky));
+}
+
+/* Hero lighting */
+.hero-light {
+  background:
+    radial-gradient(50rem 32rem at 8% 0%, rgb(53 227 164 / 0.1), transparent 70%),
+    radial-gradient(46rem 36rem at 95% 45%, rgb(72 185 255 / 0.13), transparent 70%);
+}
+
+.beam {
+  background: linear-gradient(to bottom, rgb(200 240 255 / 0.24), rgb(72 185 255 / 0.05) 70%, transparent);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  filter: blur(6px);
+}
+
+.photo-fade { mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+
+/* Reading progress along the top edge */
+.progress { transform: scaleX(0); transform-origin: left; }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: grow linear both; animation-timeline: scroll(root); }
+}
+@keyframes grow { to { transform: scaleX(1); } }
+
+/* Scrolling name band */
+.marquee { animation: slide 38s linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.text-outline { color: transparent; -webkit-text-stroke: 1px #3a4f5d; }
+
+/* Card glow that follows the pointer */
+.glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(22rem circle at var(--x, 50%) var(--y, 0%), rgb(53 227 164 / 0.12), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.glow:hover::before { opacity: 1; }
+
+.caret { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Sections ease in once as they enter the screen */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.reveal.shown { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .caret { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
